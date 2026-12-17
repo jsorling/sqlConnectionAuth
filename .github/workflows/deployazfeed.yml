@@ -4,7 +4,7 @@ on:
 env:
   NUGET_PACKAGE_PATH: ./published
   CONFIGURATION: Release
-  DOTNET_CORE_VERSION: 9.0.x
+  DOTNET_CORE_VERSION: 11.0.x
   WORKING_DIRECTORY: .
   PS_SOURCE_URL: "https://raw.githubusercontent.com/jsorling/miscscripts/main/github/actions"
   NUGET_SOURCE: sorling.devazure.public
@@ -12,9 +12,9 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v4.2.2
+    - uses: actions/checkout@v7.0.1
     - name: Setup .NET SDK
-      uses: actions/setup-dotnet@v3.4.2
+      uses: actions/setup-dotnet@v6.1.0
       with:
         dotnet-version: ${{ env.DOTNET_CORE_VERSION }}
     - name: Set build info
@@ -28,7 +28,7 @@ jobs:
         --no-restore
         --output "${{ env.NUGET_PACKAGE_PATH }}"
     - name: Publish Artifacts
-      uses: actions/upload-artifact@v4.6.1
+      uses: actions/upload-artifact@v7.0.2
       with:
         name: nugetpkg
         path: ${{ env.NUGET_PACKAGE_PATH }}
